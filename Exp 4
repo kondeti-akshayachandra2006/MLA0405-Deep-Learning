@@ -1,0 +1,50 @@
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Load Iris dataset
+data = load_iris()
+X = data.data
+y = data.target
+
+# Split dataset into training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Create an overfitting model
+model = DecisionTreeClassifier(max_depth=None, random_state=42)
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Predict training and testing data
+train_pred = model.predict(X_train)
+test_pred = model.predict(X_test)
+
+# Calculate accuracy
+train_accuracy = accuracy_score(y_train, train_pred)
+test_accuracy = accuracy_score(y_test, test_pred)
+
+# Display results
+print("Training Accuracy:", train_accuracy)
+print("Testing Accuracy:", test_accuracy)
+
+# Analyse overfitting
+if train_accuracy > test_accuracy:
+    print("The model may be overfitting.")
+else:
+    print("The model is not showing clear signs of overfitting.")
+
+# Visualize performance
+labels = ['Training Accuracy', 'Testing Accuracy']
+values = [train_accuracy, test_accuracy]
+
+plt.bar(labels, values)
+plt.ylim(0, 1.1)
+plt.ylabel("Accuracy")
+plt.title("Training vs Testing Performance")
+plt.show()
